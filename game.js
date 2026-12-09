@@ -670,3 +670,12 @@ loadPeople().then(() => { fillNames(); renderHome(); });
   };
   $('#name').addEventListener('input', nameHint);
 })();
+
+/* 12/10 공유하기: 폰은 공유창(카카오톡 포함), PC는 주소 복사 */
+$('#share-btn').onclick = async () => {
+  const url = location.origin + location.pathname.replace(/index\.html$/, '');
+  const data = { title: '국회 두더지게임', text: '웃자고 하는 풍자 두더지게임 🔨 같이 해봐요', url };
+  if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('주소를 복사했어요. 카톡에 붙여 넣어 보내세요'); }
+  catch { prompt('이 주소를 복사해서 보내세요', url); }
+};
