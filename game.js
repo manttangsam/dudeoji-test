@@ -315,7 +315,7 @@ function soothe(actor, box, x, y, dist) {
   if (actor.bumps.length < had) { healCount += had - actor.bumps.length; sfx.love(); if (!actor.bumps.length) { addFx({ type: 'word', x: W / 2, y: box.y, text: '다 나았다!', color: '#9dffd0', size: 36, rot: -.08, life: 1.3 }); say(actor, 'OK!'); } }
 }
 
-/* 두더지 모드 */
+/* 펀치 모드 */
 function startMole() {
   const hits = people.filter(p => roles[p.id] === 'hit'), loves = people.filter(p => roles[p.id] === 'love');
   if (!hits.length) { toast('먼저 🔨 때릴 사람을 한 명 이상 골라 주세요'); return; }
@@ -674,7 +674,7 @@ loadPeople().then(() => { fillNames(); renderHome(); });
 /* 12/10 공유하기: 폰은 공유창(카카오톡 포함), PC는 주소 복사 */
 $('#share-btn').onclick = async () => {
   const url = location.origin + location.pathname.replace(/index\.html$/, '');
-  const data = { title: '국회 두더지게임', text: '웃자고 하는 풍자 두더지게임 🔨 같이 해봐요', url };
+  const data = { title: '국회 펀치', text: '웃자고 하는 풍자 펀치 게임 🔨 같이 해봐요', url };
   if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); toast('주소를 복사했어요. 카톡에 붙여 넣어 보내세요'); }
   catch { prompt('이 주소를 복사해서 보내세요', url); }
