@@ -117,3 +117,6 @@ button:focus-visible{outline:3px solid #77e6ed;outline-offset:3px}
 #name-hint{margin:4px 0 0}
 
 .card .care{position:absolute;left:calc(50% + 2px);right:8px;bottom:6px;background:#ffe3ee;color:#c2255c;border:1.5px solid #ff5c8a;border-radius:8px;font-size:12px;font-weight:800;padding:3px}.card .care.on{background:#ff5c8a;color:#fff}.solo-pick .card .care{display:none}
+
+.play .nonplay{display:none!important}
+.onlyplay{display:none}

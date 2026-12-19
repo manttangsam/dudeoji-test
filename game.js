@@ -33,6 +33,7 @@ async function photoPerson(rec, src) {
 }
 
 const PLAY = (() => { if (/[?&]play=1/.test(location.search)) store.set('play', 1); return !!store.get('play', 0); })();   // 플레이스토어용: 의원·전직 명단 카드를 숨긴다
+document.documentElement.classList.toggle('play', PLAY);
 let people = [], members = [], pendingWho = null, nick = store.get('nick', {});
 let roles = store.get('roles', { t1: 'hit', t3: 'hit', t6: 'hit', t5: 'love' });
 async function loadPeople() {
@@ -517,7 +518,7 @@ function thumb(p) {
   else Mesh.draw(x, p.tex, 4, 5, 120, comicWarp);
   return c;
 }
-const CATS = [['pol', '🏛 정치인'], ['bad', '🚨 나쁜 놈'], ['work', '💼 직장'], ['life', '🏠 생활']];
+const CATS = [['pol', PLAY ? '🏛 인물' : '🏛 정치인'], ['bad', '🚨 나쁜 놈'], ['work', '💼 직장'], ['life', '🏠 생활']];
 let curCat = store.get('cat', 'pol'); if (!CATS.some(c => c[0] === curCat)) curCat = 'pol';
 function renderCats() {
   const bar = $('#cats'); bar.textContent = '';

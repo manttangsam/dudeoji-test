@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#243a63">
-<title>안내 · 국회 펀치게임</title><link rel="stylesheet" href="page.css"></head>
+<title>안내 · 국회 펀치게임</title><link rel="stylesheet" href="page.css"><script>try{if(localStorage.getItem("play")==="1")document.documentElement.classList.add("play")}catch(e){}</script></head>
 <body><main>
 <a class="back" href="./">‹ 게임으로</a>
 <h1>국회 <em>펀치게임</em> 안내</h1>
@@ -12,13 +12,14 @@
 <li>맞아서 생긴 혹은 <b>약솜으로 문질러</b> 달래 줄 수 있어요. 아끼는 사람(💗)은 약솜으로 호~ 해 주세요.</li></ul></div>
 
 <div class="card"><h2>🗂 칸 소개</h2>
-<ul><li><b>🏛 정치인</b>: 가상 정치인 샘플과 의원·전직 인물 이름 카드. 사진은 직접 넣어요 (<a href="guide-photo.html" style="color:#ffd23f">사진 넣는 법</a>).</li>
+<ul><li class="nonplay"><b>🏛 정치인</b>: 가상 정치인 샘플과 의원·전직 인물 이름 카드. 사진은 직접 넣어요 (<a href="guide-photo.html" style="color:#ffd23f">사진 넣는 법</a>).</li>
+<li class="onlyplay"><b>🏛 인물</b>: 가상 인물 샘플이에요. 내 사진을 직접 넣어서 쓸 수도 있어요.</li>
 <li><b>🚨 나쁜 놈 · 💼 직장 · 🏠 생활</b>: AI로 만든 가상 인물이에요. 실존 인물과 관계없어요.</li></ul></div>
 
 <div class="card"><h2>📊 통계는 어떻게 모이나요</h2>
-<ul><li>맞은 횟수·막은 횟수·약솜 횟수가 <b>자리 번호</b>별로 전체 사용자 기록에 더해져요.</li>
-<li>서버로 가는 건 <b>무작위로 만든 기기 번호, 자리 번호, 횟수</b>뿐이에요. 사진·별명·이름 외의 개인 정보는 보내지 않아요.</li>
-<li>실제 인물은 순위에서 <b>성만</b> 보여요 (예: 한○○). 새로 넣은 인물은 20곳 이상 기기에서 쓰여야 순위에 올라와요.</li></ul></div>
+<ul><li>내 기기에는 사람별 맞은 횟수·막은 횟수·약솜 횟수가 기록돼요. <b>가상 인물</b>의 횟수는 자동으로 전체 순위에 더해져요.</li>
+<li>직접 넣은 인물은 「통계 보기」에서 <b>「공개」를 누른 것만</b> 서버로 가요. 이때 이름과 횟수, 무작위로 만든 기기 번호가 전달되고, 사진은 가지 않아요.</li>
+<li>순위에는 <b>성만</b> 보여요 (예: 한○○). 직접 넣은 이름은 서로 다른 기기 20곳 이상에서 쓰여야 올라오고, 순위의 🚩 버튼으로 신고할 수 있어요. 자세한 내용은 <a href="privacy.html" style="color:#ffd23f">개인정보처리방침</a>을 보세요.</li></ul></div>
 
 <div class="card"><h2>🔒 사진과 개인정보</h2>
 <ul><li>내가 넣은 사진은 <b>내 기기 안에만</b> 저장돼요. 우리 서버로 올라가지 않아요.</li>
