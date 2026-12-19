@@ -523,7 +523,7 @@ function renderCats() {
   const bar = $('#cats'); bar.textContent = '';
   for (const [k, label] of CATS) {
     const b = document.createElement('button'); b.className = k === curCat ? 'on' : '';
-    const n = people.filter(p => p.cat === k && roles[p.id]).length;
+    const n = pickMode === 'solo' ? 0 : people.filter(p => p.cat === k && roles[p.id]).length;   // 한 명 때리기 모드에선 「고른 사람」 숫자를 숨긴다
     b.innerHTML = label + (n ? ` <em>${n}</em>` : '');
     b.onclick = () => { audio(); sfx.pop(); curCat = k; store.set('cat', k); renderHome(); $('#list').scrollTop = 0; };
     bar.append(b);
