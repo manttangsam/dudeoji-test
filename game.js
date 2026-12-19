@@ -574,8 +574,9 @@ function renderHome() {
     }
   }
   const n = Object.values(roles);
-  { const h = people.filter(p => roles[p.id] === 'hit').length, l = people.filter(p => roles[p.id] === 'love').length;
-    $('#picked').textContent = h + l ? `고른 사람 ${h + l}명 — 🔨 때릴 사람 ${h} · 💗 아낄 사람 ${l}` : '카드를 눌러 때릴 사람을 골라 보세요';
+  { const H = people.filter(p => roles[p.id] === 'hit'), L = people.filter(p => roles[p.id] === 'love'), h = H.length, l = L.length;
+    const nm = (a) => a.slice(0, 5).map(p => p.name).join(', ') + (a.length > 5 ? ` 외 ${a.length - 5}명` : '');
+    $('#picked').innerHTML = h + l ? `고른 사람 ${h + l}명<br>${h ? `🔨 ${nm(H)}` : ''}${h && l ? '<br>' : ''}${l ? `💗 ${nm(L)}` : ''}` : '카드를 눌러 때릴 사람을 골라 보세요';
     $('#start').textContent = h + l ? `펀치 시작 (${h + l}명)` : '펀치 시작'; }
 }
 
