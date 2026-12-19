@@ -32,6 +32,7 @@ async function photoPerson(rec, src) {
   return { id: rec.id, name: rec.name, get tex() { return tex || (tex = cutHead(rec.toon === true ? toonify(c) : paint(c), rec.path)); }, get skin() { return skin || (skin = skinOf(c)); }, face: rec.face, credit: rec.credit, who: rec.who || (rec.credit && rec.credit.who) || '', cat: rec.cat || 'pol', chin: rec.path ? Math.max(...rec.path.map(q => q[1])) / HH : .9, suit: rec.suit || `hsl(${hue},24%,28%)`, tie: rec.tie || `hsl(${(hue + 150) % 360},65%,58%)`, mine: !!rec.mine };
 }
 
+const PLAY = (() => { if (/[?&]play=1/.test(location.search)) store.set('play', 1); return !!store.get('play', 0); })();   // 플레이스토어용: 의원·전직 명단 카드를 숨긴다
 let people = [], members = [], pendingWho = null, nick = store.get('nick', {});
 let roles = store.get('roles', { t1: 'hit', t3: 'hit', t6: 'hit', t5: 'love' });
 async function loadPeople() {
@@ -557,7 +558,7 @@ function renderHome() {
     if (p.mine) { const del = document.createElement('button'); del.className = 'del'; del.textContent = '×'; del.setAttribute('aria-label', p.name + ' 지우기'); del.onclick = async () => { if (!confirm(`'${p.name}' 사진을 이 기기에서 지울까요?`)) return; await DB.del(p.id); delete roles[p.id]; store.set('roles', roles); await loadPeople(); renderHome(); }; el.append(del); }
     list.append(el);
   }
-  if (curCat === 'pol') {   // 사진이 없는 의원: 이름 카드 + 국회 홈페이지 링크 + 사진 넣기
+  if (curCat === 'pol' && !PLAY) {   // 사진이 없는 의원: 이름 카드 + 국회 홈페이지 링크 + 사진 넣기
     const has = new Set(people.map(p => p.who).filter(Boolean));
     const mset = new Set(members.map(m => m.name));
     const rest = [...members, ...Slots.past.filter(m => !mset.has(m.name))].filter(m => !has.has(m.name));
@@ -644,7 +645,7 @@ $('#zin').onclick = () => edZoom(1.12); $('#zout').onclick = () => edZoom(.89);
 $('#edit-cancel').onclick = () => $('#editor').hidden = true;
 $('#edit-ok').onclick = async () => {
   const c = mk(HW, HH), cg = c.getContext('2d'); cg.drawImage(ed.img, ed.x, ed.y, ed.img.width * ed.s, ed.img.height * ed.s);
-  const typed = $('#name').value.trim().slice(0, 10), hit = Slots.preset(typed);   // 명단에 있는 이름이면 그 자리(의원·전직)로 묶는다
+  const typed = $('#name').value.trim().slice(0, 10), hit = null;   // 명단에 있는 이름이면 그 자리(의원·전직)로 묶는다
   const rec = { id: 'u' + Date.now().toString(36), name: typed || '이름없음', cat: curCat, who: pendingWho || (hit ? hit.name : ''), toon: $('#toonify').checked, path: ed.path.length > 5 ? ed.path.map(([a, b]) => [Math.round(a), Math.round(b)]) : null, data: c.toDataURL('image/webp', .92) };
   try { await DB.put(rec); } catch { toast('이 브라우저에는 저장할 수 없어요'); return; }
   roles[rec.id] = 'hit'; store.set('roles', roles); $('#editor').hidden = true; await loadPeople(); renderHome();
@@ -665,8 +666,8 @@ loadPeople().then(() => { fillNames(); renderHome(); });
   const dl = document.createElement('datalist'); dl.id = 'names'; document.body.append(dl); $('#name').setAttribute('list', 'names');
   window.fillNames = () => { dl.innerHTML = ''; for (const n of new Set([...members.map(m => m.name), ...Slots.past.map(m => m.name)])) { const o = document.createElement('option'); o.value = n; dl.append(o); } };
   window.nameHint = () => {
-    const t = $('#name').value.trim(), h = t && Slots.preset(t), el = $('#name-hint');
-    el.textContent = !t ? '' : h ? `📊 통계는 「${Slots.mask(h.name)}」 자리에 모여요 (별명은 이 기기에서만 보여요)` : '📊 새 인물이에요 · 여러 기기에서 쓰이면 전체 순위에 올라요';
+    const t = $('#name').value.trim(), el = $('#name-hint');
+    el.textContent = !t ? '' : '📊 같은 이름은 같은 사람으로 세어요 · 전체 순위에는 「통계 보기」에서 직접 공개를 눌러야 올라가요';
   };
   $('#name').addEventListener('input', nameHint);
 })();

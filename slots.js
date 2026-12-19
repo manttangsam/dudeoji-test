@@ -12,8 +12,7 @@ const Slots = (() => {
   }
   function build() {
     pmap = new Map();
-    for (const m of members) pmap.set(norm(m.name), { sid: 'm:' + m.name, name: m.name });
-    for (const m of past) if (!pmap.has(norm(m.name))) pmap.set(norm(m.name), { sid: 'p:' + m.name, name: m.name });
+    // 12/20 정치인 미리 만든 자리는 쓰지 않는다: 이용자가 넣은 이름은 모두 n:이름 으로 센다 (명단은 사진 넣기 편의용으로만 남김)
   }
   async function load() {
     try { const r = await fetch('roster/past.json', { cache: 'no-cache' }); if (r.ok) past = await r.json(); } catch (e) { console.warn(e); }
