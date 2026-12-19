@@ -574,7 +574,9 @@ function renderHome() {
     }
   }
   const n = Object.values(roles);
-  $('#picked').textContent = `🔨 ${people.filter(p => roles[p.id] === 'hit').length}명 · 💗 ${people.filter(p => roles[p.id] === 'love').length}명`;
+  { const h = people.filter(p => roles[p.id] === 'hit').length, l = people.filter(p => roles[p.id] === 'love').length;
+    $('#picked').textContent = h + l ? `고른 사람 ${h + l}명 — 🔨 때릴 사람 ${h} · 💗 아낄 사람 ${l}` : '카드를 눌러 때릴 사람을 골라 보세요';
+    $('#start').textContent = h + l ? `펀치 시작 (${h + l}명)` : '펀치 시작'; }
 }
 
 /* ── 사진 맞추기 ── */
