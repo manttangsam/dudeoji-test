@@ -19,7 +19,7 @@ header p{font-size:13px;margin-top:6px;opacity:.92;word-break:keep-all}
 .pickbtn canvas{width:86%;height:auto}
 .pickbtn span{font-size:12px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .card i{position:absolute;top:4px;left:6px;font-style:normal;font-size:22px}
-.card .go{position:absolute;left:8px;right:8px;bottom:6px;background:#2a1a14;color:#fff;border-radius:8px;font-size:12px;font-weight:800;padding:4px}
+.card .go{position:absolute;left:8px;right:calc(50% + 2px);bottom:6px;background:#2a1a14;color:#fff;border-radius:8px;font-size:12px;font-weight:800;padding:4px}
 .card .del{position:absolute;top:2px;right:4px;font-size:22px;line-height:1;padding:2px 6px}
 .card.add{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;background:rgba(255,255,255,.14);color:#fff;border:3px dashed #fff;box-shadow:none}
 .card.add b{font-size:40px;line-height:1}
@@ -115,3 +115,5 @@ button:focus-visible{outline:3px solid #77e6ed;outline-offset:3px}
 
 .ghost-link{display:inline-block;padding:6px 10px;font-size:12px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:800}
 #name-hint{margin:4px 0 0}
+
+.card .care{position:absolute;left:calc(50% + 2px);right:8px;bottom:6px;background:#ffe3ee;color:#c2255c;border:1.5px solid #ff5c8a;border-radius:8px;font-size:12px;font-weight:800;padding:3px}.card .care.on{background:#ff5c8a;color:#fff}.solo-pick .card .care{display:none}

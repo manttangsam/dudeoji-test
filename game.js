@@ -541,17 +541,18 @@ function renderHome() {
   const solo = pickMode === 'solo';
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === pickMode));
   $('#ui-home').classList.toggle('solo-pick', solo);
-  document.querySelector('#ui-home header p').innerHTML = solo ? '때리고 싶은 사람을 <b>한 번 누르면</b> 바로 시작' : '카드를 누를 때마다 <b>🔨 때리기 → 💗 아끼기 → 빼기</b>';
+  document.querySelector('#ui-home header p').innerHTML = solo ? '때리고 싶은 사람을 <b>한 번 누르면</b> 바로 시작' : '카드를 누르면 <b>🔨 때릴 사람</b> · 아끼고 싶으면 <b>💗 버튼</b>';
   renderCats(); const list = $('#list'); list.textContent = '';
   const add = document.createElement('button'); add.className = 'card add'; add.innerHTML = `<b>＋</b><span>${CATS.find(c => c[0] === curCat)[1].slice(2)}<br>사진 넣기</span>`; add.onclick = () => { pendingWho = null; $('#file').click(); }; list.append(add);
   for (const p of people.filter(p => p.cat === curCat)) {
     const el = document.createElement('div'); el.className = 'card ' + (solo ? '' : roles[p.id] || '');
     const main = document.createElement('button'); main.className = 'pickbtn'; main.append(lazyThumb(p));
     const nm = document.createElement('span'); nm.textContent = p.name; main.append(nm);
-    main.onclick = () => { audio(); if (solo) { startSolo(p); return; } const r = roles[p.id]; if (!r) roles[p.id] = 'hit'; else if (r === 'hit') roles[p.id] = 'love'; else delete roles[p.id]; store.set('roles', roles); sfx.pop(); renderHome(); };
+    main.onclick = () => { audio(); if (solo) { startSolo(p); return; } if (roles[p.id] === 'hit') delete roles[p.id]; else roles[p.id] = 'hit'; store.set('roles', roles); sfx.pop(); renderHome(); };
     const badge = document.createElement('i'); badge.textContent = solo ? '' : roles[p.id] === 'hit' ? '🔨' : roles[p.id] === 'love' ? '💗' : '';
     const go = document.createElement('button'); go.className = 'go'; go.textContent = '1:1'; go.onclick = () => { audio(); startSolo(p); };
-    el.append(main, badge); if (!solo) el.append(go);
+    const care = document.createElement('button'); care.className = 'care' + (roles[p.id] === 'love' ? ' on' : ''); care.textContent = roles[p.id] === 'love' ? '💗 아낌' : '💗'; care.setAttribute('aria-label', p.name + ' 아끼기'); care.onclick = () => { audio(); if (roles[p.id] === 'love') delete roles[p.id]; else roles[p.id] = 'love'; store.set('roles', roles); sfx.pop(); renderHome(); };
+    el.append(main, badge); if (!solo) el.append(go, care);
     const ed2 = document.createElement('button'); ed2.className = 'ren'; ed2.textContent = '✏️'; ed2.setAttribute('aria-label', p.name + ' 이름 바꾸기');
     ed2.onclick = () => { const v = prompt('이 기기에서 부를 이름 (비우면 원래대로)', p.name); if (v === null) return; const t = v.trim().slice(0, 10); if (t && t !== p.name0) nick[p.id] = t; else delete nick[p.id]; store.set('nick', nick); p.name = nick[p.id] || p.name0; sfx.pop(); renderHome(); };
     el.append(ed2);
