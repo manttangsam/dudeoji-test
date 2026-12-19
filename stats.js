@@ -2,6 +2,7 @@
 /* 인물별 통계: 맞은 횟수 · 막은 횟수 · 약솜 처방 건수. 이 기기에만 저장한다.
    다른 파일을 고치지 않도록 함수를 감싸서 센다. */
 const Stats = (() => {
+  const API = /github\.io$/.test(location.hostname) ? 'https://dudeoji.emet-algostart.workers.dev/' : '';   // GitHub 에 둔 화면은 Cloudflare 통계 서버로 보낸다
   let data = store.get('stats', {}), timer;
   const save = () => { clearTimeout(timer); timer = setTimeout(() => store.set('stats', data), 300); };
   function add(p, key) {
@@ -24,8 +25,8 @@ const Stats = (() => {
     const body = JSON.stringify({ dev, rows });
     const done = () => { for (const r of rows) delete pend[r.sid]; store.set('pend', pend); };
     store.set('pend', pend);
-    if (beacon && navigator.sendBeacon) { if (navigator.sendBeacon('api/stat', new Blob([body], { type: 'application/json' }))) done(); return; }
-    fetch('api/stat', { method: 'POST', headers: { 'content-type': 'application/json' }, body }).then(res => { if (res.ok || res.status === 404 || res.status === 405 || res.status === 429) done(); }).catch(() => {});
+    if (beacon && navigator.sendBeacon) { if (navigator.sendBeacon(API + 'api/stat', new Blob([body], { type: 'application/json' }))) done(); return; }
+    fetch(API + 'api/stat', { method: 'POST', headers: { 'content-type': 'application/json' }, body }).then(res => { if (res.ok || res.status === 404 || res.status === 405 || res.status === 429) done(); }).catch(() => {});
   }
 
   const hit = Actor.prototype.hit;
@@ -70,14 +71,14 @@ const Stats = (() => {
   }
   function reportName(sid) {
     if (!confirm('이 이름을 신고할까요? 여러 명이 신고하면 순위에서 내려가요.')) return;
-    fetch('api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dev, sid }) }).then(() => toast('신고했어요')).catch(() => toast('지금은 신고할 수 없어요'));
+    fetch(API + 'api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dev, sid }) }).then(() => toast('신고했어요')).catch(() => toast('지금은 신고할 수 없어요'));
   }
   let sortKey = 'hit', tab = 'me', global = null;
   async function renderAll() {
     const body = box.querySelector('tbody'), tot = box.querySelector('#st-total');
     box.querySelector('#st-reset').hidden = true;
     box.querySelector('#st-note').textContent = '이용자가 공개를 선택한 이름만 모은 기록이에요 · 이름은 성만 보여요 · 20곳 이상에서 쓰인 이름만 올라와요 · 문제가 있는 이름은 「신고」를 눌러 주세요';
-    if (!global) { tot.textContent = '불러오는 중…'; body.textContent = ''; try { const r = await fetch('api/rank'); if (!r.ok) throw 0; global = await r.json(); } catch { tot.textContent = '전체 기록을 불러오지 못했어요 (서버에 올린 뒤부터 쓸 수 있어요)'; return; } }
+    if (!global) { tot.textContent = '불러오는 중…'; body.textContent = ''; try { const r = await fetch(API + 'api/rank'); if (!r.ok) throw 0; global = await r.json(); } catch { tot.textContent = '전체 기록을 불러오지 못했어요 (서버에 올린 뒤부터 쓸 수 있어요)'; return; } }
     const g = global; tot.textContent = `${g.total.devices}곳에서 모두 ${g.total.hit}대 맞고 ${g.total.block}번 막았으며, 약솜 처방은 ${g.total.care}건`;
     box.querySelector('#st-last').textContent = '신고'; body.textContent = '';
     g.rows.slice().sort((a, b) => b[sortKey] - a[sortKey] || b.hit - a.hit).forEach((r, i) => {
